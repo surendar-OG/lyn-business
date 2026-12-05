@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Paths from '../components/Paths.astro';
+import Services from '../components/Services.astro';
+import Process from '../components/Process.astro';
+import Galaxy from '../components/Galaxy.tsx';
+import Why from '../components/Why.astro';
+import Coverage from '../components/Coverage.astro';
+import Jobs from '../components/Jobs.astro';
+import Testimonials from '../components/Testimonials.astro';
+import News from '../components/News.astro';
+import Faq from '../components/Faq.astro';
+import Enquiry from '../components/Enquiry.astro';
+---
+
+<Base
+  title="Manpower Consultancy in Chennai | LYN Business"
+  description="LYN Business is a manpower consultancy in Chennai. Permanent, temporary, campus and executive hiring, HR training and digital marketing across India and APAC."
+>
+  <Hero />
+  <Paths />
+  <div
+    class="section-blend"
+    data-section-blend
+    data-blend-start="0.4"
+    data-blend-distance="0.5"
+    style="--blend-from:#0d0f1a; --blend-to:#0d0f1a"
+  >
+    <div class="section-blend__layers" aria-hidden="true">
+      <div class="section-blend__layer section-blend__layer--to">
+        <Galaxy
+          client:visible
+          className="galaxy-bg"
+          transparent={false}
+          backgroundColor="#0d0f1a"
+          opacity={0.86}
+          focal={[0.64, 0.46]}
+          density={1.05}
+          starSpeed={0.4}
+          rotationSpeed={0.05}
+          glowIntensity={0.32}
+          twinkleIntensity={0.22}
+          repulsionStrength={1.6}
+          starColors={['#fafaf7', '#fafaf7', '#d9d3ff', '#f0412d']}
+          layers={4}
+          dpr={1}
+          intro={true}
+          clickWarp={true}
+        />
+      </div>
+    </div>
+
+    <Services />
+    <Process />
+  </div>
+
+  <script>
+    (() => {
+      const root = document.querySelector('[data-section-blend]');
+      const target = root ? root.querySelector('[data-blend-target]') : null;
+      if (!root || !target) return;
+
+      const start = Number(root.getAttribute('data-blend-start'));
+      const distance = Number(root.getAttribute('data-blend-distance')) || 0.5;
+      const startLine = Number.isFinite(start) ? start : 0.4;
+
+      let raf = 0;
+      const update = () => {
+        raf = 0;
+        const vh = window.innerHeight || 800;
+        const top = target.getBoundingClientRect().top;
+        // 0 while the target's top is below the `blendStart` line, then 0 -> 1
+        // over `blendDistance` screens, so the blend plays inside section 2.
+        const p = Math.min(1, Math.max(0, (vh * startLine - top) / (vh * distance)));
+        root.style.setProperty('--blend', p.toFixed(3));
+      };
+      const onScroll = () => {
+        if (!raf) raf = requestAnimationFrame(update);
+      };
+
+      update();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+    })();
+  </script>
+  <Why />
+  <Coverage />
+  <Jobs />
+  <Testimonials />
+  <News />
+  <Faq />
+  <Enquiry divided />
+</Base>

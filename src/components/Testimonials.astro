@@ -1,0 +1,22 @@
+---
+import { testimonials } from '../content/site';
+---
+
+{testimonials.length > 0 && (
+  <section class="section" aria-labelledby="testimonials-title">
+    <div class="wrap">
+      <h2 class="eyebrow" id="testimonials-title" style="margin:0 0 1rem">In their words</h2>
+      <div class="testimonials">
+        {testimonials.map((item) => (
+          <figure>
+            <blockquote>{item.quote}</blockquote>
+            <figcaption>
+              <strong>{item.name}</strong>
+              <span>{item.role}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

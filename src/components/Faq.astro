@@ -1,0 +1,57 @@
+---
+import { faq } from '../content/site';
+
+/* Unanswered questions are omitted in production: an unknown fact is not a
+   placeholder. With PUBLIC_SHOW_PLACEHOLDERS=true they appear, labelled, so a
+   review build shows exactly what is still missing. */
+const showPlaceholders = import.meta.env.PUBLIC_SHOW_PLACEHOLDERS === 'true';
+const items = faq.filter((item) => item.a || showPlaceholders);
+
+/* FAQPage markup is emitted only on the canonical FAQ page (the home page),
+   and only for answers that are actually visible. */
+const answered = items.filter((item): item is { q: string; a: string } => Boolean(item.a));
+const withSchema = Astro.url.pathname === '/' && answered.length > 0;
+const faqSchema = withSchema
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      '@id': new URL('/#faq', Astro.site ?? 'https://www.lynbusiness.com').href,
+      mainEntity: answered.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    }
+  : null;
+---
+
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
+      <div>
+        <h2 class="eyebrow" id="faq-title" style="margin:0 0 1rem">Questions</h2>
+        <p class="h2">Before you call.</p>
+      </div>
+
+      <div class="faq">
+        {items.map((item) => (
+          <details>
+            <summary>
+              {item.q}
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </summary>
+            {item.a ? (
+              <p>{item.a}</p>
+            ) : (
+              <p class="muted">
+                <strong>Answer pending.</strong> This is withheld from the published site until the client confirms it.
+              </p>
+            )}
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+{faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}

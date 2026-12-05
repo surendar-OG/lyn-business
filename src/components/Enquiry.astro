@@ -1,0 +1,167 @@
+---
+import ContactForm, { type EnquiryType } from './ContactForm.tsx';
+import { enquiry, services, site } from '../content/site';
+import './enquiry-premium.css';
+
+interface Props {
+  id?: string;
+  whatsapp?: boolean;
+  /** Hairline above the section, for use when it follows another paper section. */
+  divided?: boolean;
+}
+
+const { id = 'enquiry', whatsapp = false, divided = false } = Astro.props;
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+
+/* Split the real headline over two lines and pick the last word to underline.
+   "Tell us what you need." -> "Tell us what" / "you need." */
+const titleWords = enquiry.title.replace(/\.$/, '').trim().split(/\s+/);
+const lineBreak = Math.ceil(titleWords.length / 2);
+const titleLineOne = titleWords.slice(0, lineBreak).join(' ');
+const titleLineTwoWords = titleWords.slice(lineBreak);
+const titleEmphasis = titleLineTwoWords.pop() ?? '';
+const titleLineTwoLead = titleLineTwoWords.join(' ');
+const titleHasPeriod = enquiry.title.trim().endsWith('.');
+
+/* Suggested interests mirror the services the site actually offers. */
+const recruitmentItems = services.find((service) => service.id === 'recruitment')?.items ?? [];
+const trainingItems = services.find((service) => service.id === 'training')?.items ?? [];
+const growthItems = services.find((service) => service.id === 'growth')?.items ?? [];
+
+const types: EnquiryType[] = [
+  {
+    label: 'Hiring',
+    title: 'Hire talent',
+    messageLabel: 'The role, the team and the timeline *',
+    band: '#c9744f',
+    chips: recruitmentItems.slice(0, 5),
+    avatar: { skin: '#f2c9a4', hair: '#2a1c14', outfit: '#1b1713', style: 'long' },
+  },
+  {
+    label: 'Job seeker',
+    title: 'Find a role',
+    messageLabel: 'The work you want next *',
+    band: '#2f5b46',
+    chips: ['Permanent roles', 'Temporary roles', 'Walk-in interviews', ...trainingItems].slice(0, 5),
+    avatar: { skin: '#c98e64', hair: '#1b1713', outfit: '#f3e7cf', style: 'short' },
+  },
+  {
+    label: 'Growth',
+    title: 'Grow your business',
+    messageLabel: 'What you want the business to do *',
+    band: '#e3a233',
+    chips: growthItems,
+    avatar: { skin: '#e7b48c', hair: '#3a2418', outfit: '#e8452c', style: 'bun' },
+  },
+];
+---
+
+<section
+  class:list={['enq-root', { 'enq-divided': divided }]}
+  id={id}
+  data-enquiry
+  aria-labelledby={`${id}-title`}
+>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="enq-rough">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"></feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"></feDisplacementMap>
+    </filter>
+  </svg>
+
+  <div class="enq-bg" aria-hidden="true">
+    <div class="enq-dw"><div class="enq-d1"></div><div class="enq-d2"></div></div>
+    <div class="enq-big">Hi</div>
+  </div>
+
+  <div class="enq-wrap" data-enq-wrap>
+    <div>
+      <p class="enq-meta enq-rv" style="--d:0"><i></i>Enquiry <b>·</b> {site.address.locality}</p>
+
+      <h2 class="enq-h2" id={`${id}-title`} data-enq-title data-enq-label={enquiry.title} aria-label={enquiry.title}>
+        <span class="enq-ln"><span>{titleLineOne}</span></span>
+        <span class="enq-ln">
+          <span>
+            {titleLineTwoLead ? `${titleLineTwoLead} ` : ''}<em>{titleEmphasis}<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12C40 4 80 16 120 8S180 6 197 11"></path></svg></em>{titleHasPeriod ? '.' : ''}
+          </span>
+        </span>
+      </h2>
+
+      <p class="enq-lead enq-rv" style="--d:.35">{enquiry.body}</p>
+
+      <div class="enq-ct">
+        <div class="enq-rv" style="--d:.45">
+          <small>Call</small>
+          {site.phones.map((phone) => (
+            <div class="enq-row">
+              <a href={`tel:${phone.replace(/\s/g, '')}`}>{phone}</a>
+              <button class="enq-cp" type="button" data-copy={phone} aria-label={`Copy ${phone}`}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V6a2 2 0 0 1 2-2h9" /></svg>
+              </button>
+            </div>
+          ))}
+        </div>
+
+        <div class="enq-rv" style="--d:.55">
+          <small>Email</small>
+          <div class="enq-row">
+            <a href={`mailto:${site.emails.general}`}>{site.emails.general}</a>
+            <button class="enq-cp" type="button" data-copy={site.emails.general} aria-label={`Copy ${site.emails.general}`}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V6a2 2 0 0 1 2-2h9" /></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="enq-rv" style="--d:.65">
+          <small>Hours</small>
+          <div class="enq-hrs">
+            Mon–Fri, 9:00–18:00
+            <span class="enq-pill" data-enq-open><i></i><span data-enq-open-label>Checking</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="enq-note" aria-hidden="true">
+        <span>one form,<br />one real reply.</span>
+        <svg viewBox="0 0 60 44"><path d="M2 40C14 38 26 28 30 14M30 14l-9 5M30 14l7 8"></path></svg>
+      </div>
+    </div>
+
+    <div class="enq-stack enq-rv" style="--d:.2">
+      <div class="enq-ghost enq-g2"></div>
+      <div class="enq-ghost enq-g1"></div>
+      <div class="enq-stk" data-enq-star aria-hidden="true"><span>Say<br />hello</span></div>
+      <div class="enq-card">
+        <ContactForm
+          client:visible
+          endpoint={endpoint}
+          phoneLabel={whatsapp ? 'Phone / WhatsApp' : 'Phone'}
+          fallbackEmail={site.emails.general}
+          fallbackPhone={site.phones[0]}
+          submitLabel={enquiry.submit}
+          consentLabel={enquiry.consent}
+          types={types}
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/enquiry-premium';
+
+  /*
+   * The island is `client:visible`, so until React hydrates the form is plain HTML and a submit
+   * would navigate: fields wiped, the visitor's details in the URL, the page reloaded as though
+   * the enquiry had gone through. This holds submissions — not the visitor's typing — until the
+   * island takes over. A slow connection should not be able to fake a success.
+   */
+  const enquiryForm = document.querySelector<HTMLFormElement>('[data-enquiry] form.enq-form');
+  enquiryForm?.addEventListener(
+    'submit',
+    (event) => {
+      if (enquiryForm.closest('astro-island')?.hasAttribute('ssr')) event.preventDefault();
+    },
+    { capture: true },
+  );
+</script>

@@ -1,0 +1,22 @@
+---
+import { news } from '../content/site';
+---
+
+<section class="section section--tight" aria-labelledby="news-title">
+  <div class="wrap">
+    <div class="news">
+      <div>
+        <h2 class="eyebrow" id="news-title" style="margin:0 0 0.75rem">News</h2>
+        <p class="route-label" style="margin:0"><time datetime="2026-04-12">{news.date}</time></p>
+      </div>
+      <div class="rounded-[22px] border border-[var(--color-line)] p-6 sm:p-8" data-reveal>
+        <p class="h3" style="margin:0 0 0.75rem">{news.title}</p>
+        <p class="muted" style="margin:0 0 1.25rem;max-width:58ch">{news.body}</p>
+        <a class="link" href={news.cta.href}>
+          {news.cta.label}
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

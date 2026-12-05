@@ -1,0 +1,38 @@
+---
+import JobsFilter, { type Job } from './JobsFilter.tsx';
+import { site } from '../content/site';
+import jobsData from '../data/jobs.json';
+import sampleData from '../data/jobs.sample.json';
+
+type Props = {
+  /** On the openings page the page header already carries the heading. */
+  compact?: boolean;
+};
+
+const { compact = false } = Astro.props;
+const showSample = import.meta.env.PUBLIC_SHOW_SAMPLE_JOBS === 'true';
+const jobs = (showSample ? sampleData : jobsData) as Job[];
+const sample = showSample && jobs.length > 0;
+---
+
+<section class:list={['section', { 'section--tight': compact }]} id="openings" aria-labelledby="openings-title">
+  <div class="wrap">
+    {compact ? (
+      <h2 class="sr-only" id="openings-title">Open roles</h2>
+    ) : (
+      <div class="grid gap-6 lg:grid-cols-[1fr_0.9fr] lg:items-end">
+        <div>
+          <h2 class="eyebrow" id="openings-title" style="margin:0 0 1rem">Openings</h2>
+          <p class="h2">Roles, as they arrive.</p>
+        </div>
+        <p class="lead muted" style="margin:0">
+          Every role here comes from a client brief. {sample ? 'Sample roles are labelled and are not live.' : 'When the list is empty, the résumé bank is still the fastest way in.'}
+        </p>
+      </div>
+    )}
+
+    <div class={compact ? '' : 'mt-8'}>
+      <JobsFilter client:visible jobs={jobs} resumeUrl={site.resumeUrl} sample={sample} />
+    </div>
+  </div>
+</section>

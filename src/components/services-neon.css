@@ -1,0 +1,497 @@
+/* Services section: neon wave background + interactive cards.
+   Unbounded comes from Fontsource (--font-display), loaded once in global.css. */
+
+.sn-section {
+  --sn-bg: var(--color-ink, #0d0f1a);
+  --sn-red: #f0412d;
+  --sn-neon: #ff6a4a;
+  --sn-mint: #7fe3c8;
+  --sn-violet: #b9a8ff;
+  --sn-fg: #fff;
+  --sn-mute: #a4a8bd;
+  --sn-font: var(--font-display, Unbounded, "Arial Black", sans-serif);
+  position: relative;
+  overflow: clip;
+  background: var(--sn-bg);
+  color: var(--sn-fg);
+  padding-block: clamp(4.5rem, 9vw, 8.5rem);
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+/* Bare variant sits on the home-page blend stage (waves owned by the stage). */
+.sn-section.sn-bare {
+  background: transparent;
+  z-index: 1;
+}
+
+.sn-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Services design: chromatic seam, dual-tint aurora, contour waves. */
+.sn-seam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(212, 207, 255, 0.85) 0%,
+    rgba(212, 207, 255, 0.95) 52%,
+    rgba(255, 255, 255, 0.9) 54.2%,
+    rgba(234, 62, 35, 0.95) 56.5%,
+    rgba(234, 62, 35, 0.85) 100%
+  );
+}
+
+.sn-aurora {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 440px;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 56% 68% at 26% 0%,
+      rgba(212, 207, 255, 0.2) 0%,
+      rgba(212, 207, 255, 0.06) 46%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 52% 68% at 77% 0%,
+      rgba(255, 126, 46, 0.23) 0%,
+      rgba(255, 126, 46, 0.07) 46%,
+      transparent 76%
+    ),
+    linear-gradient(180deg, rgba(26, 24, 38, 0.55) 0%, rgba(15, 16, 21, 0) 100%);
+}
+
+.sn-wave {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 0 10px rgba(255, 126, 46, 0.16));
+}
+
+/* Ribbon background layer (BackgroundPaths).
+   No pointer-events:none here — the hover "part around the cursor" behaviour
+   listens on the ribbon root, and cards still win because .sn-inner paints
+   after it in the DOM. */
+.sn-ribbon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  /* The lines inherit this colour: the section's vermilion accent. */
+  color: var(--sn-red, #f0412d);
+}
+
+.sn-ribbon > div {
+  position: absolute;
+  inset: 0;
+}
+
+.sn-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 40%, rgba(240, 65, 45, 0.1), transparent 70%),
+    linear-gradient(var(--sn-bg), transparent 14%, transparent 86%, var(--sn-bg));
+}
+
+.sn-inner {
+  position: relative;
+  z-index: 3;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* Heading */
+.sn-eyebrow {
+  margin: 0 0 clamp(1rem, 2vw, 1.5rem);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(250 250 247 / 0.62);
+}
+
+.sn-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem 3rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.sn-head h2 {
+  margin: 0;
+  font-family: var(--sn-font);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 0.98;
+  font-size: clamp(2.1rem, 5.2vw, 4.2rem);
+}
+
+.sn-dot {
+  display: inline-block;
+  width: 0.16em;
+  height: 0.16em;
+  border-radius: 50%;
+  background: var(--sn-red);
+  margin-left: 0.04em;
+  box-shadow: 0 0 0.35em var(--sn-neon), 0 0 0.9em var(--sn-red);
+  animation: sn-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes sn-pulse {
+  50% {
+    opacity: 0.55;
+    box-shadow: 0 0 0.6em var(--sn-neon), 0 0 1.6em var(--sn-red);
+  }
+}
+
+.sn-head p {
+  margin: 0;
+  max-width: 24rem;
+  color: var(--sn-mute);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Grid */
+.sn-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1rem;
+  perspective: 1200px;
+}
+
+.sn-span-7 { grid-column: span 7; }
+.sn-span-5 { grid-column: span 5; }
+.sn-span-6 { grid-column: span 6; }
+.sn-span-12 { grid-column: span 12; }
+
+/* Card */
+.sn-card {
+  --ac: var(--sn-red);
+  --mx: 50%;
+  --my: 50%; /* set by pointer handler */
+  position: relative;
+  border-radius: 26px;
+  padding: 1.9rem 1.9rem 1.6rem;
+  min-height: 17.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow: hidden;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--ac) 14%, #10121f), #0d0f1b 70%);
+  border: 1px solid color-mix(in srgb, var(--ac) 22%, transparent);
+  backdrop-filter: blur(8px);
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  /* reveal */
+  opacity: 0;
+  translate: 0 34px;
+  transition-property: transform, box-shadow, opacity, translate;
+  transition-duration: 0.35s, 0.35s, 0.8s, 0.8s;
+  transition-delay: 0s, 0s, var(--d, 0s), var(--d, 0s);
+  transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.sn-card.sn-in {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.sn-card:hover {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ac) 40%, transparent),
+    0 18px 60px -18px color-mix(in srgb, var(--ac) 55%, transparent);
+}
+
+/* Accents */
+.sn-card[data-accent="red"] {
+  animation: sn-breathe 4s ease-in-out infinite;
+}
+
+@keyframes sn-breathe {
+  50% {
+    border-color: color-mix(in srgb, var(--sn-red) 55%, transparent);
+  }
+}
+
+.sn-card[data-accent="mint"] { --ac: var(--sn-mint); }
+.sn-card[data-accent="violet"] { --ac: var(--sn-violet); }
+.sn-card[data-accent="white"] {
+  --ac: #fff;
+  background: linear-gradient(160deg, #242530, #14151f 70%);
+}
+
+/* Cursor spotlight + glowing border */
+.sn-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(
+    360px circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--ac) 28%, transparent),
+    transparent 65%
+  );
+}
+
+.sn-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(260px circle at var(--mx) var(--my), var(--ac), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+.sn-card:hover::before,
+.sn-card:hover::after {
+  opacity: 1;
+}
+
+/* Card content */
+.sn-idx {
+  position: absolute;
+  top: 1.3rem;
+  right: 1.6rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--ac);
+  opacity: 0.8;
+}
+
+.sn-card h3 {
+  margin: 0;
+  font-size: clamp(1.45rem, 1.8vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  color: #fff;
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.28);
+  position: relative;
+}
+
+.sn-card p {
+  margin: 0.5rem 0 0;
+  color: var(--sn-mute);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  max-width: 22rem;
+  position: relative;
+}
+
+.sn-card ul {
+  list-style: none;
+  margin: 0.2rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 1.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  position: relative;
+}
+
+.sn-card li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.sn-card li::before {
+  content: "";
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ac);
+  box-shadow: 0 0 6px var(--ac), 0 0 12px var(--ac);
+}
+
+.sn-card a {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  position: relative;
+  color: var(--ac);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-decoration: none;
+  text-shadow: 0 0 14px color-mix(in srgb, var(--ac) 60%, transparent);
+}
+
+.sn-card a span {
+  transition: transform 0.3s;
+}
+
+.sn-card a:hover span {
+  transform: translateX(6px);
+}
+
+/* Decor: globe + ping (APAC) */
+.sn-globe {
+  position: absolute;
+  right: -3.5rem;
+  bottom: -3.5rem;
+  width: 11rem;
+  height: 11rem;
+  color: var(--sn-mint);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.sn-globe ellipse {
+  transform-origin: 50% 50%;
+  animation: sn-spin 7s linear infinite;
+}
+
+.sn-globe ellipse:nth-child(3) { animation-delay: -2.3s; }
+.sn-globe ellipse:nth-child(4) { animation-delay: -4.6s; }
+
+@keyframes sn-spin {
+  0% { transform: scaleX(1); }
+  50% { transform: scaleX(0.08); }
+  100% { transform: scaleX(1); }
+}
+
+.sn-ping {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--sn-mint) 50%, transparent);
+  display: grid;
+  place-items: center;
+}
+
+.sn-ping::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sn-mint);
+  box-shadow: 0 0 10px var(--sn-mint);
+}
+
+.sn-ping::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1.5px solid var(--sn-mint);
+  animation: sn-ring 2.2s ease-out infinite;
+}
+
+@keyframes sn-ring {
+  to {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+/* Decor: orb (Growth) */
+.sn-orb {
+  position: absolute;
+  top: -2rem;
+  right: -1rem;
+  width: 9rem;
+  height: 9rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(185, 168, 255, 0.5), transparent 70%);
+  filter: blur(10px);
+  animation: sn-float 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes sn-float {
+  50% {
+    transform: translate(-1.5rem, 1.5rem) scale(1.15);
+  }
+}
+
+/* Decor: sweep (Training) */
+.sn-sweep {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 40%, rgba(255, 255, 255, 0.07) 50%, transparent 60%);
+  background-size: 250% 100%;
+  animation: sn-sweep 6s linear infinite;
+}
+
+@keyframes sn-sweep {
+  from { background-position: 150% 0; }
+  to { background-position: -100% 0; }
+}
+
+@media (max-width: 760px) {
+  .sn-span-7,
+  .sn-span-5,
+  .sn-span-6 {
+    grid-column: span 12;
+  }
+  .sn-card {
+    min-height: 0;
+    padding: 1.5rem 1.4rem 1.35rem;
+  }
+  .sn-card ul {
+    grid-template-columns: 1fr;
+  }
+  .sn-head h2 {
+    font-size: clamp(1.9rem, 10vw, 2.6rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sn-section *,
+  .sn-section *::before,
+  .sn-section *::after {
+    animation: none !important;
+  }
+  .sn-card {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+/* No JS: cards must be visible without the reveal observer. */
+html.no-js .sn-card {
+  opacity: 1;
+  translate: none;
+}

@@ -1,0 +1,416 @@
+/* Two-sides pinned split. The scroll length is the only knob: a taller
+   .ts-pin gives the wipe more room. Site tokens supply colour and type. */
+
+.ts-pin {
+  --ts-lilac: var(--color-lilac);
+  --ts-verm: var(--color-verm);
+  --ts-ink: var(--color-ink);
+  --ts-font: var(--font-display);
+  height: 300vh; /* scroll length of the effect */
+  position: relative;
+}
+
+.ts-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--ts-ink);
+  --p: 0; /* overall progress 0-1   (set by TSX) */
+  --w: 0; /* wipe progress 0-1      (set by TSX) */
+  --ev: 0; /* employer reveal 0-1   (set by TSX) */
+  --rv: 0; /* job-seeker reveal 0-1  (set by TSX) */
+  --mx: 50%;
+  --my: 50%;
+  --x: calc(100% - 50% * var(--w));
+  --s: calc(14vw * (1 - var(--w)));
+}
+
+.ts-panel {
+  position: absolute;
+  inset: 0;
+}
+.ts-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle 300px at var(--mx) var(--my), rgb(255 255 255 / 0.38), transparent 70%);
+  mix-blend-mode: soft-light;
+}
+.ts-emp {
+  background: var(--ts-lilac);
+}
+.ts-job {
+  background: var(--ts-verm);
+  clip-path: polygon(calc(var(--x) + var(--s)) 0, 100% 0, 100% 100%, var(--x) 100%);
+  will-change: clip-path;
+}
+
+/* Ghost numerals + floating orbs */
+.ts-ghost {
+  position: absolute;
+  font-family: var(--ts-font);
+  font-weight: 800;
+  font-size: clamp(9rem, 26vw, 24rem);
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(13 15 26 / 0.16);
+  user-select: none;
+  pointer-events: none;
+}
+.ts-emp .ts-ghost {
+  left: -2vw;
+  bottom: -3vw;
+  transform: translateY(calc(var(--p) * -22vh));
+}
+.ts-job .ts-ghost {
+  right: -2vw;
+  top: -2vw;
+  transform: translateY(calc(var(--p) * 18vh));
+}
+
+.ts-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: ts-float 9s ease-in-out infinite;
+}
+.ts-emp .ts-orb {
+  width: 16vw;
+  height: 16vw;
+  background: rgb(13 15 26 / 0.07);
+  right: 6vw;
+  top: 10vh;
+}
+.ts-job .ts-orb {
+  width: 12vw;
+  height: 12vw;
+  background: rgb(217 211 255 / 0.22);
+  right: 10vw;
+  bottom: 8vh;
+  animation-delay: -4s;
+}
+@keyframes ts-float {
+  50% {
+    transform: translate(-2vw, 3vh) scale(1.08);
+  }
+}
+
+/* Copy blocks */
+.ts-copy {
+  position: absolute;
+  top: 50%;
+  width: min(30vw, 30rem);
+  z-index: 2;
+}
+.ts-copy-emp {
+  left: 48.5vw;
+  transform: translate(calc(var(--w) * -36.5vw), -50%);
+}
+.ts-copy-job {
+  left: 62vw;
+  transform: translate(0, -50%);
+}
+
+.ts-eyebrow {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 1.1rem;
+}
+
+.ts-h2 {
+  margin: 0 0 1.6rem;
+  font-family: var(--ts-font);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 0.98;
+  font-size: clamp(1.7rem, 3.5vw, 3.4rem);
+}
+.ts-l {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+.ts-l > span {
+  display: block;
+}
+
+/* Each panel has its own reveal progress, but both use the same masked rise. */
+.ts-copy-emp {
+  --reveal: var(--ev);
+}
+.ts-copy-job {
+  --reveal: var(--rv);
+}
+
+/* Headline: reveals line by line with scroll. */
+.ts-copy .ts-l > span {
+  transform: translateY(calc((1 - clamp(0, calc((var(--reveal) - var(--d)) * 3), 1)) * 115%));
+}
+
+/* The rest of each copy block uses the same masked rise, staggered after the
+   headline. Each mask keeps its line box; the content slides up into it. */
+.ts-copy .ts-mask {
+  display: block;
+  overflow: hidden;
+}
+.ts-copy .ts-mask-eyebrow {
+  margin-bottom: 1.1rem;
+}
+.ts-copy .ts-mask-body {
+  margin-bottom: 1.6rem;
+}
+.ts-copy .ts-mask-eyebrow > .ts-eyebrow,
+.ts-copy .ts-mask-body > .ts-body {
+  margin-bottom: 0;
+}
+.ts-copy .ts-mask > * {
+  transform: translateY(calc((1 - clamp(0, calc((var(--reveal) - var(--d)) * 3), 1)) * 115%));
+}
+
+.ts-body {
+  font-size: 0.88rem;
+  max-width: 23rem;
+  margin: 0 0 1.6rem;
+  line-height: 1.6;
+}
+.ts-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.4rem;
+}
+
+.ts-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  background: var(--ts-ink);
+  color: var(--color-paper);
+  border-radius: 99px;
+  padding: 0.85rem 1.35rem;
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-decoration: none;
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    gap 0.25s;
+}
+.ts-btn:hover {
+  gap: 1.1rem;
+}
+
+.ts-lnk {
+  color: inherit;
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat;
+  padding-bottom: 5px;
+  transition: background-size 0.3s;
+}
+.ts-lnk:hover {
+  background-size: 0 1.5px;
+  background-position: 100% 100%;
+}
+
+/* Rotating badge on the seam */
+.ts-badge {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--x) + var(--s) / 2);
+  width: 7rem;
+  height: 7rem;
+  margin: -3.5rem 0 0 -3.5rem;
+  z-index: 3;
+  pointer-events: none;
+  opacity: clamp(0, calc(var(--w) * 4 - 0.4), 1);
+}
+.ts-badge svg {
+  width: 100%;
+  height: 100%;
+  padding: 0.35rem;
+  border-radius: 50%;
+  background: var(--ts-ink);
+  color: var(--ts-lilac);
+  animation: ts-spin 14s linear infinite;
+}
+@keyframes ts-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ts-badge b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ts-verm);
+  font-size: 1.5rem;
+}
+
+/* Progress bar */
+.ts-bar {
+  position: absolute;
+  left: 50%;
+  bottom: calc(1.4rem + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ts-ink);
+}
+.ts-bar span {
+  white-space: nowrap;
+  flex: none;
+}
+.ts-bar i {
+  display: block;
+  width: 6rem;
+  height: 2px;
+  background: rgb(13 15 26 / 0.22);
+  position: relative;
+  overflow: hidden;
+}
+.ts-bar i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  transform-origin: left;
+  transform: scaleX(var(--p));
+}
+
+/* Mobile: split becomes top / bottom */
+@media (max-width: 720px) {
+  .ts-job {
+    clip-path: inset(calc(100% - 50% * var(--w)) 0 0 0);
+  }
+  .ts-badge {
+    left: auto;
+    right: 1.25rem;
+    top: calc(100% - 50% * var(--w));
+    width: 5rem;
+    height: 5rem;
+    margin: -2.5rem 0 0;
+  }
+  .ts-copy {
+    width: calc(100% - 2.5rem);
+    left: 1.25rem;
+  }
+  /* Start centred, finish just below the fixed header, never under it. */
+  .ts-copy-emp {
+    top: calc(50% + (var(--header-h) + 0.25rem - 50%) * var(--w));
+    transform: translateY(calc(-50% * (1 - var(--w))));
+  }
+  .ts-copy-job {
+    left: 1.25rem;
+    transform: translateY(calc(-50% + 24vh));
+  }
+  .ts-h2 {
+    font-size: clamp(1.25rem, 6vw, 2rem);
+    margin-bottom: 0.55rem;
+  }
+  .ts-eyebrow {
+    margin-bottom: 0.6rem;
+  }
+  .ts-copy .ts-mask-eyebrow {
+    margin-bottom: 0.6rem;
+  }
+  .ts-copy .ts-mask-body {
+    margin-bottom: 0.65rem;
+  }
+  .ts-body {
+    font-size: 0.78rem;
+    margin-bottom: 0.65rem;
+  }
+  .ts-lnk {
+    display: none;
+  }
+  .ts-btn {
+    padding: 0.65rem 1.1rem;
+  }
+  .ts-bar {
+    gap: 0.5rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+  }
+  .ts-bar i {
+    width: 4rem;
+  }
+}
+
+/* No script or reduced motion: show the finished split as one static screen. */
+html:not(.js) .ts-pin,
+html.reduced .ts-pin {
+  height: auto;
+}
+html:not(.js) .ts-stage,
+html.reduced .ts-stage {
+  position: relative;
+  height: auto;
+  min-height: 100svh;
+  --p: 1;
+  --w: 1;
+  --ev: 1;
+  --rv: 1;
+}
+html:not(.js) .ts-panel::after,
+html.reduced .ts-panel::after {
+  display: none;
+}
+html:not(.js) .ts-orb,
+html.reduced .ts-orb,
+html:not(.js) .ts-badge svg,
+html.reduced .ts-badge svg {
+  animation: none;
+}
+html:not(.js) .ts-copy .ts-l > span,
+html.reduced .ts-copy .ts-l > span,
+html:not(.js) .ts-copy .ts-mask > *,
+html.reduced .ts-copy .ts-mask > * {
+  animation: none;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-pin {
+    height: auto;
+  }
+  .ts-stage {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+    --p: 1;
+    --w: 1;
+    --ev: 1;
+    --rv: 1;
+  }
+  .ts-panel::after {
+    display: none;
+  }
+  .ts-orb,
+  .ts-badge svg {
+    animation: none;
+  }
+  .ts-copy-emp .ts-l > span {
+    animation: none;
+    transform: none;
+  }
+  .ts-copy-job .ts-l > span,
+  .ts-copy .ts-mask > * {
+    transform: none;
+  }
+}

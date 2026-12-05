@@ -1,0 +1,122 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { commitments, stats } from '../content/site';
+
+const statement = 'A young recruitment team, built to be a catalyst between companies and candidates.';
+const words = statement.split(/\s+/);
+const method = [
+  {
+    n: '01',
+    title: 'Understand the brief',
+    body: 'The role, the team and the objective behind the hire. We start with what the business is trying to achieve, not with a keyword list.',
+  },
+  {
+    n: '02',
+    title: 'Understand the candidate',
+    body: 'Experience, notice period and the job needs on the other side. The same conversation, held with equal attention.',
+  },
+  {
+    n: '03',
+    title: 'Balance both',
+    body: 'Our own hiring methodology tests the client objective and the candidate need against each other. Then we recommend — and explain why.',
+  },
+];
+---
+
+<Base
+  title="About LYN Business | Manpower Consultancy, Chennai"
+  description="A young Chennai recruitment team with eleven years of service experience. We understand the client's objective and the candidate's job needs, then balance both."
+  pageType="AboutPage"
+>
+  <PageHeader
+    eyebrow="About LYN Business"
+    title="A catalyst between companies and candidates."
+    intro="LYN Business is a manpower consultancy in Chennai, serving clients across India. We were formed to make one introduction work better: the right person, in the right role, with both sides clear about what they are getting."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'About' }]}
+  />
+
+  <section class="section">
+    <div class="wrap about-split">
+      <p class="statement" data-scrub-words>
+        {words.map((word, index) => (
+          <>{index > 0 ? ' ' : ''}<span class="word" style={`--i:${index}`}>{word}</span></>
+        ))}
+      </p>
+
+      <div class="grid gap-5" style="max-width:56ch">
+        <p style="margin:0">
+          We are a young team with an old-fashioned idea: read the brief properly, meet the person properly, and
+          do not waste either side's time. Our methodology is our own, built from the work rather than borrowed
+          from a template.
+        </p>
+        <p class="muted" style="margin:0">
+          That means building an in-depth understanding of the client's objectives and the candidate's job needs,
+          then balancing the two before a shortlist is sent. It is slower at the start and faster afterwards.
+        </p>
+        <p class="muted" style="margin:0">
+          The office is in Ramapuram. The work runs across India, with recruitment reach into the Asia-Pacific
+          region.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="experience-title">
+    <div class="wrap">
+      <div class="pull-stat">
+        <p class="pull-stat__n" aria-hidden="true">11+</p>
+        <div>
+          <h2 class="h3" id="experience-title" style="margin:0 0 0.5rem">years of service experience</h2>
+          <p class="muted" style="margin:0;max-width:52ch">{stats.label}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="commitments-title">
+    <div class="wrap">
+      <div class="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+        <div>
+          <h2 class="eyebrow" id="commitments-title" style="margin:0 0 1rem">What we commit to</h2>
+          <p class="h2" style="margin:0">Four things, stated plainly.</p>
+        </div>
+        <p class="lead muted" style="margin:0">
+          These are the promises we can keep on every brief — not a list of awards.
+        </p>
+      </div>
+
+      <div class="commitments" data-reveal>
+        {commitments.map((item, index) => (
+          <div class="commitment">
+            <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <p>{item}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ink on-ink" aria-labelledby="method-title">
+    <div class="wrap">
+      <h2 class="eyebrow" id="method-title" style="margin:0 0 1rem;color:rgb(250 250 247 / .62)">Method</h2>
+      <p class="h2" style="margin:0 0 clamp(2rem, 4vw, 3.5rem)">The shortlist is the last step, not the first.</p>
+
+      <div class="grid gap-0 md:grid-cols-3">
+        {method.map((step) => (
+          <article class="flex flex-col gap-3 border-t border-[rgb(250_250_247_/_0.2)] py-6 md:pr-8 md:[&:not(:first-child)]:pl-8 md:[&:not(:first-child)]:border-l md:[&:not(:first-child)]:border-[rgb(250_250_247_/_0.2)]">
+            <p class="text-[0.75rem] font-bold tracking-[0.12em] text-[var(--color-mint)]" style="margin:0">{step.n}</p>
+            <h3 class="h3" style="margin:0">{step.title}</h3>
+            <p class="muted" style="margin:0;font-size:0.9875rem">{step.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Start with the brief. We will take it from there."
+    body="A role to fill or a résumé to place — one conversation is enough to begin."
+  />
+</Base>

@@ -1,0 +1,38 @@
+---
+import { process } from '../content/site';
+import HowItWorks, { type HwCard, type HwPalette, type HwDeco, type HwTrack } from './HowItWorks.tsx';
+
+const PALETTES: HwPalette[] = ['midnight', 'lavender', 'ember', 'ivory', 'sage', 'violet'];
+const DECOS: HwDeco[] = ['bars', 'radar', 'venn'];
+
+/* Same copy as before; only the visual design changes. The employer track takes
+   the first three palettes, the candidate track the next three. */
+const toTrack = (
+  group: typeof process.employers,
+  paletteOffset: number,
+): HwTrack => ({
+  title: group.title,
+  cards: group.steps.map((step, i): HwCard => ({
+    chip: group.kicker,
+    title: step.title,
+    body: step.body,
+    palette: PALETTES[(paletteOffset + i) % PALETTES.length],
+    deco: DECOS[i % DECOS.length],
+  })),
+});
+
+const tracks: HwTrack[] = [
+  toTrack(process.employers, 0),
+  toTrack(process.candidates, 3),
+];
+---
+
+<HowItWorks
+  client:load
+  id="process"
+  blendTarget
+  eyebrow="How it works"
+  headingLines={['Two ways in.', 'One method.']}
+  intro="Understand the role before the résumé. Understand the candidate before the offer. Then make the introduction."
+  tracks={tracks}
+/>

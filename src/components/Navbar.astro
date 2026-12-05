@@ -1,0 +1,98 @@
+---
+import { nav, site } from '../content/site';
+---
+
+<header class="site-nav" data-nav>
+  <div class="wrap nav-inner">
+    <a class="brand" href="/" aria-label="LYN Business — home">LYN <span>Business</span></a>
+
+    <nav class="nav-links" aria-label="Primary">
+      {nav.map((item) => (
+        <a href={item.href} aria-current={Astro.url.pathname === item.href ? 'page' : undefined}>
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="nav-cta">
+      <a class="btn btn--sm btn--solid" href="/contact/#enquiry">Hire talent</a>
+      <a class="btn btn--sm btn--ghost" href={site.resumeUrl} rel="noopener">Post your résumé</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-menu-btn>
+        <span class="sr-only">Menu</span>
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-panel" id="mobile-menu" data-menu hidden>
+  <nav aria-label="Mobile">
+    <div class="mobile-links">
+      {nav.map((item) => (
+        <a href={item.href} aria-current={Astro.url.pathname === item.href ? 'page' : undefined}>
+          {item.label}
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </a>
+      ))}
+    </div>
+  </nav>
+  <div class="mobile-contact">
+    <a class="btn btn--solid" href="/contact/#enquiry">Hire talent</a>
+    <a class="btn btn--light" href={site.resumeUrl} rel="noopener">Post your résumé</a>
+    <a href={`tel:${site.phones[0].replace(/\s/g, '')}`}>{site.phones[0]}</a>
+    <a href={`tel:${site.phones[1].replace(/\s/g, '')}`}>{site.phones[1]}</a>
+    <a href={`mailto:${site.emails.general}`}>{site.emails.general}</a>
+  </div>
+</div>
+
+<script>
+  const header = document.querySelector('[data-nav]');
+  const menu = document.querySelector('[data-menu]') as HTMLElement | null;
+  const button = document.querySelector('[data-menu-btn]') as HTMLButtonElement | null;
+
+  const setHeader = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+  setHeader();
+  window.addEventListener('scroll', setHeader, { passive: true });
+
+  const setMenu = (open: boolean) => {
+    if (!menu || !button) return;
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.hidden = !open;
+    menu.classList.toggle('is-open', open);
+    document.documentElement.classList.toggle('is-menu-open', open);
+    const lenis = (window as unknown as { __lenis?: { stop: () => void; start: () => void } }).__lenis;
+    if (open) lenis?.stop();
+    else lenis?.start();
+    if (open) menu.querySelector<HTMLElement>('a')?.focus();
+  };
+
+  button?.addEventListener('click', () => setMenu(button.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => {
+    if (!menu?.classList.contains('is-open')) return;
+    if (e.key === 'Escape') {
+      setMenu(false);
+      button?.focus();
+      return;
+    }
+    if (e.key !== 'Tab') return;
+    const focusable = [button, ...Array.from(menu.querySelectorAll<HTMLElement>('a, button'))].filter(
+      (el): el is HTMLElement => Boolean(el),
+    );
+    if (focusable.length === 0) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  window.matchMedia('(min-width: 1081px)').addEventListener('change', (e) => {
+    if (e.matches) setMenu(false);
+  });
+</script>

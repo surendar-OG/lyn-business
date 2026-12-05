@@ -1,0 +1,301 @@
+---
+import { commitments, stats } from '../content/site';
+import './why.css';
+
+const cards = [
+  { n: '01', label: 'People', text: commitments[0], fill: '#0d0f1a', fg: '#fff', delay: '0.1' },
+  { n: '02', label: 'Difference', text: commitments[1], fill: '#d9d3ff', fg: '#0d0f1a', delay: '0.2' },
+  { n: '03', label: 'Method', text: commitments[2], fill: '#f0412d', fg: '#fff', delay: '0.3' },
+  { n: '04', label: 'Balance', text: commitments[3], fill: '#a8e0d2', fg: '#0d0f1a', delay: '0.4' },
+];
+---
+
+<div class="why-seam">
+  <a class="why-knob" href="#why" aria-label="Scroll to Why LYN">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+  </a>
+
+  <section class="why-section" id="why" aria-labelledby="why-title">
+    <div class="why-bg" aria-hidden="true">
+      <div class="why-dw">
+        <div class="why-d1"></div>
+        <div class="why-d2"></div>
+      </div>
+      <div class="why-orb"><i></i></div>
+      <div class="why-wm">WHY</div>
+    </div>
+
+    <div class="why-wrap" id="why-wrap">
+      <div class="why-head">
+        <div>
+          <span class="why-eb why-rv" style="--why-d:0">Why LYN</span>
+          <h2
+            class="why-title"
+            id="why-title"
+            aria-label="A young team. Eleven years of method."
+          >
+            <span class="why-ln"><span>A young</span></span>
+            <span class="why-ln"><span>team. Eleven</span></span>
+            <span class="why-ln"><span
+              >years of <span class="why-nowrap"><em
+                >method<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"
+                  ><path d="M3 12C40 4 80 16 120 8S180 6 197 11" /></svg></em>.</span></span
+            ></span>
+          </h2>
+        </div>
+        <p class="why-lead why-rv" style="--why-d:.4">
+          LYN Business was formed to be a catalyst between companies and candidates. The method is
+          simple to state and hard to do: understand both sides, then balance them.
+        </p>
+      </div>
+
+      <div class="why-cards">
+        {
+          cards.map((card) => (
+            <article
+              class="why-card why-rv"
+              tabindex="0"
+              style={`--why-fill:${card.fill};--why-fg:${card.fg};--why-d:${card.delay}`}
+            >
+              <div class="why-top">
+                <span class="why-n">{card.n}</span>
+                {card.n === '01' && (
+                  <svg
+                    class="why-g why-g1"
+                    viewBox="0 0 120 80"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <circle cx="22" cy="50" r="10" />
+                    <circle cx="48" cy="32" r="14" opacity=".5" />
+                    <circle cx="78" cy="48" r="12" />
+                    <circle cx="102" cy="28" r="8" opacity=".5" />
+                    <circle cx="62" cy="68" r="6" />
+                  </svg>
+                )}
+                {card.n === '02' && (
+                  <svg
+                    class="why-g why-g2"
+                    viewBox="0 0 120 80"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <rect x="8" y="56" width="18" height="20" rx="4" />
+                    <rect x="36" y="42" width="18" height="34" rx="4" />
+                    <rect x="64" y="26" width="18" height="50" rx="4" />
+                    <rect x="92" y="8" width="18" height="68" rx="4" />
+                  </svg>
+                )}
+                {card.n === '03' && (
+                  <svg
+                    class="why-g why-g3"
+                    viewBox="0 0 120 80"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      class="why-dash"
+                      d="M12 62C34 62 34 20 60 20S86 62 108 62"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                    />
+                    <circle cx="12" cy="62" r="6" />
+                    <circle cx="60" cy="20" r="6" />
+                    <circle cx="108" cy="62" r="6" />
+                  </svg>
+                )}
+                {card.n === '04' && (
+                  <svg
+                    class="why-g why-g4"
+                    viewBox="0 0 120 80"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <g class="why-beam">
+                      <line
+                        x1="14"
+                        y1="40"
+                        x2="106"
+                        y2="40"
+                        stroke="currentColor"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                      />
+                      <circle cx="14" cy="40" r="9" />
+                      <circle cx="106" cy="40" r="9" opacity=".5" />
+                    </g>
+                    <path d="M60 44L47 74H73Z" />
+                  </svg>
+                )}
+              </div>
+              <div>
+                <span class="why-tag">{card.label}</span>
+                <p>{card.text}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="why-st why-rv" id="why-st" style="--why-d:.1">
+        <div class="why-rg" aria-hidden="true"><i></i></div>
+        <div class="why-b11" id="why-b11" aria-label="11 plus">
+          <b id="why-cnt">11</b><i>+</i>
+        </div>
+        <div class="why-sr">
+          <p>{stats.label}</p>
+          <div class="why-tk" id="why-tk" aria-hidden="true">
+            {
+              [40, 48, 56, 50, 64, 58, 72, 66, 80, 88, 100].map((height) => (
+                <span style={`--h:${height}%`} />
+              ))
+            }
+          </div>
+          <div class="why-tl" aria-hidden="true"><span>Day one</span><span>Today</span></div>
+          <div class="why-ch">
+            <span>Corporates</span>
+            <span>SMEs</span>
+            <span>SSIs</span>
+            <span>Startups</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-dip" aria-hidden="true"></div>
+  </section>
+</div>
+
+<script>
+  (() => {
+    const $ = (selector) => document.querySelector(selector);
+    const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const why = $('#why');
+    const wrap = $('#why-wrap');
+    if (!why || !wrap) return;
+
+    new IntersectionObserver(
+      (entries, observer) => {
+        if (entries[0].isIntersecting) {
+          wrap.classList.add('why-go');
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 },
+    ).observe(wrap);
+
+    /* Headline letters warm up near the cursor (text only). */
+    const hls = [];
+    const split = (node) => {
+      [...node.childNodes].forEach((child) => {
+        if (child.nodeType === 3) {
+          const fragment = document.createDocumentFragment();
+          child.nodeValue.split('').forEach((character) => {
+            if (character === ' ') {
+              fragment.appendChild(document.createTextNode(' '));
+            } else {
+              const span = document.createElement('span');
+              span.className = 'why-hl';
+              span.textContent = character;
+              fragment.appendChild(span);
+              hls.push(span);
+            }
+          });
+          child.parentNode.replaceChild(fragment, child);
+        } else if (child.nodeType === 1 && child.tagName.toLowerCase() !== 'svg') {
+          split(child);
+        }
+      });
+    };
+    split($('#why-title'));
+
+    let heatRaf = 0;
+    const pointer = { x: -999, y: -999 };
+    const heat = () => {
+      heatRaf = 0;
+      hls.forEach((span) => {
+        const rect = span.getBoundingClientRect();
+        const distance = Math.hypot(
+          pointer.x - (rect.left + rect.width / 2),
+          pointer.y - (rect.top + rect.height / 2),
+        );
+        span.style.setProperty('--why-g', Math.max(0, 1 - distance / 150).toFixed(2));
+      });
+    };
+    why.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      pointer.x = event.clientX;
+      pointer.y = event.clientY;
+      if (!heatRaf) heatRaf = requestAnimationFrame(heat);
+    });
+    why.addEventListener('pointerleave', () => {
+      pointer.x = -999;
+      pointer.y = -999;
+      if (!heatRaf) heatRaf = requestAnimationFrame(heat);
+    });
+
+    /* Scroll parallax: watermark. */
+    let scrollRaf = 0;
+    const parallax = () => {
+      scrollRaf = 0;
+      const rect = why.getBoundingClientRect();
+      why.style.setProperty(
+        '--why-sy',
+        Math.max(-innerHeight, Math.min(innerHeight, -rect.top)),
+      );
+    };
+    addEventListener(
+      'scroll',
+      () => {
+        if (!scrollRaf) scrollRaf = requestAnimationFrame(parallax);
+      },
+      { passive: true },
+    );
+    parallax();
+
+    /* Liquid fill on cards follows the pointer's entry point. */
+    document.querySelectorAll('.why-card').forEach((card) => {
+      const at = (event) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--why-bx', event.clientX - rect.left + 'px');
+        card.style.setProperty('--why-by', event.clientY - rect.top + 'px');
+      };
+      card.addEventListener('pointerenter', at);
+      card.addEventListener('pointermove', at);
+    });
+
+    /* 11+ counter: ticks light up as the number climbs. */
+    const ticks = $('#why-tk');
+    const count = $('#why-cnt');
+    const big = $('#why-b11');
+    const setNumber = (value) => {
+      count.textContent = String(value);
+      for (let i = 0; i < 11; i += 1) {
+        ticks.children[i].classList.toggle('on', i < value);
+      }
+      if (value >= 11) big.classList.add('why-done');
+    };
+    if (rm) {
+      setNumber(11);
+    } else {
+      setNumber(0);
+      new IntersectionObserver(
+        (entries, observer) => {
+          if (!entries[0].isIntersecting) return;
+          observer.disconnect();
+          const start = performance.now();
+          const step = (now) => {
+            const progress = Math.min(1, (now - start) / 1700);
+            const value = Math.round(11 * (1 - Math.pow(1 - progress, 3)));
+            setNumber(value);
+            if (progress < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        },
+        { threshold: 0.5 },
+      ).observe($('#why-st'));
+    }
+  })();
+</script>

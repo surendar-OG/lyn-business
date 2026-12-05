@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Jobs from '../components/Jobs.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../content/site';
+import jobsData from '../data/jobs.json';
+import sampleData from '../data/jobs.sample.json';
+
+const showSample = import.meta.env.PUBLIC_SHOW_SAMPLE_JOBS === 'true';
+const count = (showSample ? sampleData : jobsData).length;
+const intro =
+  count > 0
+    ? 'Every role below comes from a client brief. Send your résumé once and it reaches the consultants who handle your kind of work.'
+    : 'There are no openings listed today. New roles are added as clients brief us — the résumé bank is the fastest way to be considered when one arrives.';
+---
+
+<Base
+  title="Current Openings in Chennai | LYN Business"
+  description="Live roles from LYN Business in Chennai. When the list is empty, send your résumé and it reaches the consultants who handle your kind of work."
+  pageType="CollectionPage"
+>
+  <PageHeader
+    eyebrow="Current openings"
+    title="Roles, as clients brief us."
+    intro={intro}
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Openings' }]}
+  />
+
+  <Jobs compact />
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+        <div>
+          <h2 class="eyebrow" style="margin:0 0 1rem">Applying</h2>
+          <p class="h2" style="margin:0">One résumé. The right consultant.</p>
+        </div>
+        <div class="grid gap-5" style="max-width:60ch">
+          <p style="margin:0">
+            Send your résumé through the form once. It reaches the consultants who handle your kind of work, and it
+            stays on file for the roles that follow.
+          </p>
+          <p class="muted" style="margin:0">
+            If a role fits, we brief you before the client meeting and tell you what happened afterwards. If it does
+            not, you will not be left guessing.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a class="btn btn--solid" href={site.resumeUrl} rel="noopener">
+              Post your résumé
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
+            <a class="btn btn--ghost" href="/contact/">Contact us</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Faq />
+  <CtaBand
+    title="No role today does not mean no role next month."
+    body="Send the résumé now, and tell us what you want next."
+    primaryLabel="Talk to a consultant"
+  />
+</Base>

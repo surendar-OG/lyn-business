@@ -1,0 +1,153 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { process, site } from '../content/site';
+
+const services = [
+  {
+    title: 'Permanent staffing',
+    body: 'For roles that need to stay filled. We search, screen and shortlist against the brief, then keep the process moving to offer.',
+  },
+  {
+    title: 'Temporary staffing',
+    body: 'Cover for volume, season or a project — screened the same way as a permanent hire.',
+  },
+  {
+    title: 'Walk-in interviews',
+    body: 'Organised walk-in drives for roles where volume matters and the decision can be made in a day.',
+  },
+  {
+    title: 'Campus recruitment & job fairs',
+    body: 'Campus hiring and job fairs, coordinated around your intake plan and interview panel.',
+  },
+  {
+    title: 'Sales-force recruitment',
+    body: 'Field and inside sales teams, hired for the territory and the target rather than the résumé alone.',
+  },
+  {
+    title: 'Onsite recruitment',
+    body: 'Recruitment support delivered at the client location, for teams that need a closer working rhythm.',
+  },
+  {
+    title: 'Executive search',
+    body: 'Senior and specialist roles, searched directly rather than advertised and waited on.',
+  },
+  {
+    title: 'RPO — human resource',
+    body: 'Recruitment process outsourcing: our team runs part or all of your hiring, under your process.',
+  },
+];
+
+const apac = {
+  title: 'APAC recruitment',
+  body: 'Recruitment support for teams hiring across the Asia-Pacific region. The countries, roles and timeline are confirmed per brief — we do not publish a destination list we cannot stand behind.',
+  points: ['Roles confirmed per brief', 'Screening to your specification', 'One point of contact in Chennai'],
+};
+
+/* Mirrors the visible service list; safe for search and answer engines. */
+const serviceSchema = {
+  '@type': 'Service',
+  '@id': `${site.url}/recruitment-services/#service`,
+  url: `${site.url}/recruitment-services/`,
+  name: 'Recruitment and staffing',
+  serviceType: 'Recruitment and staffing',
+  description:
+    'Permanent, temporary, campus, sales-force, onsite and executive recruitment in Chennai, plus recruitment process outsourcing and APAC hiring support.',
+  provider: { '@id': `${site.url}/#organization` },
+  areaServed: ['Chennai', 'India', 'Asia-Pacific'],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Recruitment services',
+    itemListElement: services.map((service) => ({
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: service.title,
+        description: service.body,
+      },
+    })),
+  },
+};
+---
+
+<Base
+  title="Recruitment Services in Chennai | LYN Business"
+  description="Permanent, temporary, campus, sales-force, onsite and executive recruitment in Chennai, plus RPO and APAC hiring support from LYN Business."
+  schema={serviceSchema}
+>
+  <PageHeader
+    eyebrow="Recruitment services"
+    title="Hiring, run by people who read the brief first."
+    intro="LYN Business is a manpower consultancy in Ramapuram, Chennai. It runs permanent and temporary staffing, walk-in and campus drives, sales-force and onsite hiring, executive search, RPO and APAC recruitment support. Every brief is scoped to the roles, locations and timeline the client confirms."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Recruitment' }]}
+  />
+
+  <section class="section" aria-labelledby="services-list-title">
+    <div class="wrap">
+      <div class="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+        <div>
+          <h2 class="eyebrow" id="services-list-title" style="margin:0 0 1rem">What we run</h2>
+          <p class="h2" style="margin:0">Eight ways in. One standard of brief.</p>
+        </div>
+        <p class="lead muted" style="margin:0">
+          Mix them as the role needs. A plant walk-in and a country manager search should not be run the same way.
+        </p>
+      </div>
+
+      <ul class="mt-10 grid list-none gap-0 p-0 md:grid-cols-2" style="border-top:1px solid var(--color-line)">
+        {services.map((service, index) => (
+          <li class="flex gap-4 border-b border-[var(--color-line)] py-6 md:px-0 md:[&:nth-child(odd)]:pr-10 md:[&:nth-child(even)]:border-l md:[&:nth-child(even)]:pl-10">
+            <span class="pt-1 text-[0.75rem] font-bold tracking-[0.12em] text-[var(--color-verm-deep)]" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <div>
+              <h3 class="h3" style="margin:0 0 0.4rem">{service.title}</h3>
+              <p class="muted" style="margin:0;max-width:52ch;font-size:0.9875rem">{service.body}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--mint" id="apac" aria-labelledby="apac-title">
+    <div class="wrap about-split">
+      <div>
+        <h2 class="eyebrow" id="apac-title" style="margin:0 0 1rem">Regional</h2>
+        <p class="h2" style="margin:0 0 1.25rem">{apac.title}</p>
+        <p class="lead" style="margin:0">{apac.body}</p>
+      </div>
+      <ul class="list-none p-0" style="border-top:1px solid rgb(13 15 26 / 0.2)">
+        {apac.points.map((point, index) => (
+          <li class="flex items-baseline gap-4 border-b border-[rgb(13_15_26_/_0.2)] py-5">
+            <span class="text-[0.75rem] font-bold tracking-[0.12em]" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <span style="font-size:1.05rem">{point}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="rec-process-title">
+    <div class="wrap">
+      <h2 class="eyebrow" id="rec-process-title" style="margin:0 0 1rem">How it works</h2>
+      <p class="h2" style="margin:0 0 clamp(2rem, 4vw, 3.5rem);max-width:18ch">The same three moves, every time.</p>
+
+      <div class="grid gap-0 md:grid-cols-3">
+        {process.employers.steps.map((step) => (
+          <article class="flex flex-col gap-3 border-t border-[var(--color-line)] py-6 md:pr-8 md:[&:not(:first-child)]:pl-8 md:[&:not(:first-child)]:border-l md:[&:not(:first-child)]:border-[var(--color-line)]">
+            <p class="text-[0.75rem] font-bold tracking-[0.12em] text-[var(--color-verm-deep)]" style="margin:0">{step.n}</p>
+            <h3 class="h3" style="margin:0">{step.title}</h3>
+            <p class="muted" style="margin:0;font-size:0.9875rem">{step.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Send the brief. We will send back a shortlist."
+    body="Tell us the role, the team and the timeline. We will tell you what we can do."
+  />
+</Base>

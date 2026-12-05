@@ -1,0 +1,113 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../content/site';
+
+const modules = [
+  { title: 'Manpower planning', body: 'Reading the org chart, the workload and the gap before a requisition is raised.' },
+  { title: 'Recruitment & selection', body: 'From the job description to the interview panel, with a defensible decision at the end.' },
+  { title: 'E-recruitment & online talent sourcing', body: 'Search, filters and the discipline of keeping a candidate pipeline warm.' },
+  { title: 'Employee onboarding', body: 'The first week as a process: paperwork, context, expectations and a named person to ask.' },
+  { title: 'Payroll administration', body: 'Inputs, checks and the monthly calendar that keeps pay correct and on time.' },
+  { title: 'Compensation & benefits', body: 'Structure, components and the questions candidates ask before they accept.' },
+  { title: 'Training & development', body: 'Turning a skill gap into a plan with a date and an owner.' },
+  { title: 'Talent pipeline & succession planning', body: 'Who is ready now, who is ready next, and what the difference requires.' },
+  { title: 'Executive HRM', body: 'The people decisions that sit with senior management, and how to present them.' },
+  { title: 'Reports & records', body: 'The registers, dashboards and documentation an HR function is asked for.' },
+];
+
+const serviceSchema = {
+  '@type': 'Service',
+  '@id': `${site.url}/hr-placement/#service`,
+  url: `${site.url}/hr-placement/`,
+  name: 'HR training and placement',
+  serviceType: 'HR training and placement',
+  description:
+    'Ten practical HR modules, from manpower planning to executive HRM, plus IT training with placement support, delivered from Chennai.',
+  provider: { '@id': `${site.url}/#organization` },
+  areaServed: ['Chennai', 'India'],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'HR training modules',
+    itemListElement: modules.map((module) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: module.title, description: module.body },
+    })),
+  },
+};
+---
+
+<Base
+  title="HR Training & Placement in Chennai | LYN Business"
+  description="Ten practical HR modules and IT training with placement support from LYN Business in Chennai — manpower planning to executive HRM."
+  schema={serviceSchema}
+>
+  <PageHeader
+    eyebrow="Training & placement"
+    title="HR training that sounds like the job, not the textbook."
+    intro="LYN Business runs HR training and placement in Chennai: ten practical modules, from manpower planning to executive HRM, plus IT training with placement support. The programmes are built for people entering HR and for HR teams filling the gaps."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'HR training & placement' }]}
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="detail-list" data-detail-list>
+        <aside class="detail-list__aside">
+          <p class="eyebrow" style="margin:0">Ten modules</p>
+          <p class="detail-list__counter" data-detail-counter>01 / 10</p>
+          <p class="muted" style="margin:0.5rem 0 0;font-size:0.875rem;max-width:24ch">
+            Taken as a full programme or selected to fill a gap.
+          </p>
+        </aside>
+
+        <ol class="detail-list__items">
+          {modules.map((module, index) => (
+            <li class="detail-list__item" data-detail-item>
+              <span class="detail-list__n" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <div>
+                <h2 class="h3" style="font-family:var(--font-sans);font-size:clamp(1.15rem,1.8vw,1.5rem);margin:0 0 0.35rem">
+                  {module.title}
+                </h2>
+                <p>{module.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--lilac">
+    <div class="wrap about-split">
+      <div>
+        <h2 class="eyebrow" style="margin:0 0 1rem">Also available</h2>
+        <p class="h2" style="margin:0 0 1.25rem">IT training & placement.</p>
+        <p class="lead" style="margin:0">
+          Training for IT roles with placement support. The curriculum and the intake are agreed per batch, so the
+          training matches the roles actually open.
+        </p>
+      </div>
+      <div class="grid gap-4" style="align-content:start">
+        <p style="margin:0">
+          Placement support means introductions, preparation and feedback. It is not a promise of a job, and we will
+          not describe it as one.
+        </p>
+        <p class="muted" style="margin:0">
+          For candidates: tell us the role you want next and the background you already have. For employers: tell us
+          the skills you keep failing to find.
+        </p>
+        <a class="btn btn--ink" href="/contact/#enquiry" style="justify-self:start;margin-top:0.5rem">
+          Ask about a batch
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Training is only useful if it changes the work."
+    body="Tell us the gap. We will tell you which modules fit and which do not."
+    primaryLabel="Talk to us"
+  />
+</Base>

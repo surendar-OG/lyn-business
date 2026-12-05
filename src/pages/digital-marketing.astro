@@ -1,0 +1,125 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../content/site';
+
+const services = [
+  {
+    title: 'Search engine optimisation',
+    body: 'Technical foundations, on-page structure and content that answers what people actually search for.',
+  },
+  {
+    title: 'Social media marketing',
+    body: 'A consistent presence on the channels your buyers use — planned, published and answered.',
+  },
+  {
+    title: 'Search engine marketing',
+    body: 'Paid search campaigns built around intent, with the landing page treated as part of the campaign.',
+  },
+  {
+    title: 'Email campaigns',
+    body: 'Lists, sequences and follow-ups that keep a conversation going after the first visit.',
+  },
+  {
+    title: 'Inbound marketing',
+    body: 'Content and offers arranged into a path, so a stranger can become an enquiry without a cold call.',
+  },
+  {
+    title: 'Lead generation',
+    body: 'Forms, landing pages and qualification rules that produce enquiries worth answering.',
+  },
+  {
+    title: 'Business consulting',
+    body: 'A second pair of eyes on positioning, offer and go-to-market — before more is spent on traffic.',
+  },
+];
+
+const serviceSchema = {
+  '@type': 'Service',
+  '@id': `${site.url}/digital-marketing/#service`,
+  url: `${site.url}/digital-marketing/`,
+  name: 'Digital marketing and business consulting',
+  serviceType: 'Digital marketing',
+  description:
+    'SEO, social media, paid search, email, inbound marketing, lead generation and business consulting from LYN Business in Chennai.',
+  provider: { '@id': `${site.url}/#organization` },
+  areaServed: ['Chennai', 'India'],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Digital marketing services',
+    itemListElement: services.map((service) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: service.title, description: service.body },
+    })),
+  },
+};
+---
+
+<Base
+  title="Digital Marketing in Chennai | LYN Business"
+  description="SEO, social media, paid search, email, inbound marketing and lead generation from LYN Business in Chennai, alongside business consulting."
+  schema={serviceSchema}
+>
+  <PageHeader
+    eyebrow="Growth"
+    title="Make the business easier to find — and easier to choose."
+    intro="LYN Business provides digital marketing and business consulting from the same Chennai team that recruits for you. The work covers SEO, SEM, social media, email, inbound marketing and lead generation. The measure is not traffic alone; it is enquiries your team can answer."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Digital marketing' }]}
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="detail-list" data-detail-list>
+        <aside class="detail-list__aside">
+          <p class="eyebrow" style="margin:0">Disciplines</p>
+          <p class="detail-list__counter" data-detail-counter>01 / 07</p>
+          <p class="muted" style="margin:0.5rem 0 0;font-size:0.875rem;max-width:24ch">
+            Run as one programme or as separate engagements.
+          </p>
+        </aside>
+
+        <ol class="detail-list__items">
+          {services.map((service, index) => (
+            <li class="detail-list__item" data-detail-item>
+              <span class="detail-list__n" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <div>
+                <h2 class="h3" style="font-family:var(--font-sans);font-size:clamp(1.15rem,1.8vw,1.5rem);margin:0 0 0.35rem">
+                  {service.title}
+                </h2>
+                <p>{service.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-start">
+        <div>
+          <h2 class="eyebrow" style="margin:0 0 1rem">How we start</h2>
+          <p class="h2" style="margin:0">Audit first. Spend second.</p>
+        </div>
+        <div class="grid gap-4">
+          <p style="margin:0">
+            We look at what is already there — the site, the listings, the channels, the enquiries — before
+            proposing a programme. If the problem is the offer, more traffic will only make it louder.
+          </p>
+          <p class="muted" style="margin:0">
+            Scope, channels and reporting are agreed in writing. We do not publish performance figures we have not
+            measured for you.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="A business to grow. A clear place to start."
+    body="Tell us what is not working. We will tell you what we would look at first."
+    primaryLabel="Start a conversation"
+  />
+</Base>

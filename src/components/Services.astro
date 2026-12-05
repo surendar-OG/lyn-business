@@ -1,0 +1,46 @@
+---
+import { services, SHOW_DIGITAL_HR } from '../content/site';
+import ServicesNeon, { type ServiceCard } from './ServicesNeon.tsx';
+
+const visible = services.filter((s) => {
+  if (!SHOW_DIGITAL_HR && (s.id === 'growth' || s.id === 'training')) return false;
+  return true;
+});
+
+/* The content keeps its tone; the card art follows the same four accents. */
+const accent: Record<string, ServiceCard['accent']> = {
+  ink: 'red',
+  mint: 'mint',
+  paper: 'white',
+  lilac: 'violet',
+};
+
+const decor: Record<string, ServiceCard['decor']> = {
+  apac: 'globe',
+  training: 'sweep',
+  growth: 'orb',
+};
+
+const cards: ServiceCard[] = visible.map((service) => ({
+  title: service.title,
+  body: service.benefit,
+  items: service.items.length > 0 ? service.items : undefined,
+  cta: { label: service.cta, href: service.href },
+  accent: accent[service.tone] ?? 'red',
+  decor: decor[service.id] ?? 'none',
+}));
+---
+
+<ServicesNeon
+  client:visible
+  id="services"
+  headingId="services-title"
+  eyebrow="Services"
+  headingLines={['Four ways', 'we help you', 'build a team']}
+  intro="Recruitment at the centre. Training, regional hiring and growth around it — so a hire settles in and the business is easier to find."
+  cards={cards}
+  withWaves={false}
+  withRibbon={false}
+  withContour
+  className="sn-bare on-ink"
+/>

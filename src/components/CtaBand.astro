@@ -1,0 +1,33 @@
+---
+import { site } from '../content/site';
+
+interface Props {
+  title?: string;
+  body?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+}
+
+const {
+  title = 'Tell us who you need. Or what you want next.',
+  body = 'One brief is enough to start. We reply on working days, and we tell you where things stand.',
+  primaryLabel = 'Hire talent',
+  primaryHref = '/contact/#enquiry',
+} = Astro.props;
+---
+
+<section class="cta-band on-ink" aria-labelledby="cta-band-title">
+  <div class="wrap cta-band__inner">
+    <div>
+      <p class="eyebrow" style="margin:0 0 1rem;color:rgb(250 250 247 / .62)">Next step</p>
+      <p class="h2" id="cta-band-title" style="margin:0">{title}</p>
+    </div>
+    <div class="cta-band__actions">
+      <a class="btn btn--solid" href={primaryHref}>
+        {primaryLabel}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+      </a>
+      <a class="btn btn--light" href={site.resumeUrl} rel="noopener">Post your résumé</a>
+    </div>
+  </div>
+</section>

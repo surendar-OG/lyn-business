@@ -1,0 +1,23 @@
+[
+  {
+    "id": "sample-1",
+    "title": "Business development executive (sample)",
+    "location": "Chennai",
+    "type": "Full-time",
+    "salary": null
+  },
+  {
+    "id": "sample-2",
+    "title": "HR recruiter (sample)",
+    "location": "Chennai",
+    "type": "Contract",
+    "salary": null
+  },
+  {
+    "id": "sample-3",
+    "title": "Front office coordinator (sample)",
+    "location": "Chennai",
+    "type": "Temporary",
+    "salary": null
+  }
+]

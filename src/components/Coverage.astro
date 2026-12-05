@@ -1,0 +1,81 @@
+---
+import RouteGlobe, { type GlobeTheme, type Place } from './RouteGlobe.tsx';
+import GridScan from './GridScan.tsx';
+import { coverage } from '../content/site';
+
+const sectors = ['Corporates', 'SMEs', 'SSIs', 'Startups'];
+
+/* The section sits on lilac, so the globe is themed to it rather than to paper. */
+const globeTheme: GlobeTheme = {
+  ground: '#d9d3ff',
+  land: '#0d0f1a',
+  arc: '#f0412d',
+  glow: 'rgb(13 15 26 / 0.10)',
+  text: '#0d0f1a',
+  muted: '#4a4d5e',
+};
+
+/* The hub is the Ramapuram office; routes reach into India and APAC. Points on a
+   map, not a claim of offices — the figcaption below says exactly that. */
+const hub: Place = { name: 'Chennai', lon: 80.27, lat: 13.08 };
+const places: Place[] = [
+  { name: 'Mumbai', lon: 72.88, lat: 19.08 },
+  { name: 'Delhi', lon: 77.2, lat: 28.61 },
+  { name: 'Bengaluru', lon: 77.59, lat: 12.97 },
+  { name: 'Kolkata', lon: 88.36, lat: 22.57 },
+  { name: 'Kathmandu', lon: 85.32, lat: 27.72 },
+  { name: 'Colombo', lon: 79.86, lat: 6.93 },
+  { name: 'Dhaka', lon: 90.41, lat: 23.81 },
+  { name: 'Bangkok', lon: 100.5, lat: 13.76 },
+  { name: 'Singapore', lon: 103.82, lat: 1.35 },
+  { name: 'Manila', lon: 120.98, lat: 14.6 },
+];
+---
+
+<section class="section section--lilac on-lilac" id="coverage" aria-labelledby="coverage-title">
+  <div class="coverage__grid" aria-hidden="true">
+    <GridScan
+      client:visible
+      linesColor="#4d4757"
+      scanColor="#7dd3fc"
+      cells={8}
+      depth={3}
+      scanDuration={2.4}
+      scanDelay={1.6}
+      clickEffect="ping"
+    />
+  </div>
+
+  <div class="wrap coverage">
+    <div>
+      <h2 class="eyebrow" id="coverage-title" style="margin:0 0 1rem">Coverage</h2>
+      <p class="h2" style="margin:0">A Chennai base.<br />Work that travels.</p>
+      <p class="lead" style="margin-top:1.25rem">{coverage.body}</p>
+      <ul class="tag-row" role="list">
+        {sectors.map((sector) => <li class="tag">{sector}</li>)}
+      </ul>
+    </div>
+
+    <figure class="coverage__figure">
+      <div class="globe-frame">
+        <RouteGlobe client:idle hub={hub} places={places} theme={globeTheme} />
+
+        {/* Static stand-in: visible only when JS never runs. */}
+        <svg class="globe-poster" viewBox="0 0 400 400" aria-hidden="true">
+          <circle cx="200" cy="200" r="168" fill="none" stroke="rgb(13 15 26 / 0.22)" stroke-width="1" />
+          <ellipse cx="200" cy="200" rx="168" ry="60" fill="none" stroke="rgb(13 15 26 / 0.16)" stroke-width="1" />
+          <ellipse cx="200" cy="200" rx="60" ry="168" fill="none" stroke="rgb(13 15 26 / 0.16)" stroke-width="1" />
+          <path d="M232 196 C 268 168, 306 150, 344 142" fill="none" stroke="#f0412d" stroke-width="1.4" />
+          <path d="M232 196 C 258 208, 292 214, 322 226" fill="none" stroke="#f0412d" stroke-width="1.4" />
+          <path d="M232 196 C 250 170, 262 140, 262 108" fill="none" stroke="#f0412d" stroke-width="1.4" />
+          <circle cx="232" cy="196" r="4" fill="#f0412d" />
+          <text x="232" y="218" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" letter-spacing="1.4" fill="#0d0f1a">CHENNAI · BASE</text>
+        </svg>
+      </div>
+
+      <figcaption class="route-label" style="margin-top:0.75rem">
+        Coverage shown as reach, not as a claim of offices.
+      </figcaption>
+    </figure>
+  </div>
+</section>

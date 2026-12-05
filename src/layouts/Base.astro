@@ -1,0 +1,245 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { services, site } from '../content/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Schema.org subtype for this page (AboutPage, ContactPage, CollectionPage…). */
+  pageType?: string;
+  /** Extra JSON-LD node(s) for this page, e.g. a Service. */
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+  /** Keep a page out of search results (404). */
+  noindex?: boolean;
+}
+
+const { title, description, pageType = 'WebPage', schema, noindex = false } = Astro.props;
+
+const base = Astro.site ?? new URL(site.url);
+const canonical = new URL(Astro.url.pathname, base);
+const ogImage = new URL('/og-image.jpg', base);
+const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isHome = pathname === '/';
+
+const orgId = new URL('/#organization', base).href;
+const websiteId = new URL('/#website', base).href;
+const pageId = new URL(`${Astro.url.pathname}#webpage`, base).href;
+const breadcrumbId = new URL(`${Astro.url.pathname}#breadcrumb`, base).href;
+
+/* One label per static route: breadcrumbs stay accurate without duplicating
+   the visible PageHeader crumbs in every page file. */
+const CRUMB_LABELS: Record<string, string> = {
+  '/about': 'About',
+  '/recruitment-services': 'Recruitment services',
+  '/hr-placement': 'HR training & placement',
+  '/digital-marketing': 'Digital marketing',
+  '/current-openings': 'Current openings',
+  '/contact': 'Contact',
+};
+
+const crumbLabel = CRUMB_LABELS[pathname];
+const breadcrumbs = crumbLabel
+  ? {
+      '@type': 'BreadcrumbList',
+      '@id': breadcrumbId,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', base).href },
+        { '@type': 'ListItem', position: 2, name: crumbLabel, item: canonical.href },
+      ],
+    }
+  : null;
+
+const organization = {
+  '@type': 'EmploymentAgency',
+  '@id': orgId,
+  name: site.name,
+  legalName: site.legalName,
+  slogan: site.tagline,
+  description: site.description,
+  url: new URL('/', base).href,
+  logo: {
+    '@type': 'ImageObject',
+    url: new URL('/logo.png', base).href,
+    width: 512,
+    height: 512,
+  },
+  image: ogImage.href,
+  telephone: site.phones[0].replace(/[^\d+]/g, ''),
+  email: site.emails.general,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.locality,
+    addressRegion: site.address.region,
+    postalCode: site.address.postalCode,
+    addressCountry: site.address.country,
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '09:00',
+      closes: '18:00',
+    },
+  ],
+  areaServed: [
+    { '@type': 'City', name: 'Chennai' },
+    { '@type': 'AdministrativeArea', name: 'Tamil Nadu' },
+    { '@type': 'Country', name: 'India' },
+    { '@type': 'Place', name: 'Asia-Pacific' },
+  ],
+  knowsAbout: [
+    'Permanent staffing',
+    'Temporary staffing',
+    'Campus recruitment',
+    'Executive search',
+    'Recruitment process outsourcing',
+    'HR training and placement',
+    'Digital marketing',
+  ],
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      telephone: site.phones[0].replace(/[^\d+]/g, ''),
+      email: site.emails.general,
+      areaServed: 'IN',
+    },
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Recruitment, training and digital growth services',
+    itemListElement: services.map((service) => ({
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: service.title,
+        description: service.benefit,
+        url: new URL(service.href, base).href,
+        provider: { '@id': orgId },
+      },
+    })),
+  },
+  sameAs: site.socials.map((social) => social.href),
+};
+
+const website = {
+  '@type': 'WebSite',
+  '@id': websiteId,
+  url: new URL('/', base).href,
+  name: site.name,
+  description: site.description,
+  inLanguage: 'en',
+  publisher: { '@id': orgId },
+};
+
+const extraSchema = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+const primaryService = extraSchema.find((node) => node?.['@type'] === 'Service');
+
+const webpage: Record<string, unknown> = {
+  '@type': pageType,
+  '@id': pageId,
+  url: canonical.href,
+  name: title,
+  description,
+  isPartOf: { '@id': websiteId },
+  about: { '@id': orgId },
+  inLanguage: 'en',
+  primaryImageOfPage: {
+    '@type': 'ImageObject',
+    url: ogImage.href,
+    width: 2400,
+    height: 1260,
+  },
+};
+if (breadcrumbs) webpage.breadcrumb = { '@id': breadcrumbId };
+if (pageType === 'AboutPage' || pageType === 'ContactPage') webpage.mainEntity = { '@id': orgId };
+if (primaryService?.['@id']) webpage.mainEntity = { '@id': primaryService['@id'] };
+
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [organization, website, webpage, ...(breadcrumbs ? [breadcrumbs] : [])],
+};
+
+---
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="describedby" href="/llms.txt" type="text/plain" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0D0F1A" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="robots"
+      content={noindex
+        ? 'noindex,follow'
+        : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'}
+    />
+    <meta name="author" content={site.name} />
+    <meta name="geo.region" content="IN-TN" />
+    <meta name="geo.placename" content="Chennai" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:secure_url" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1260" />
+    <meta property="og:image:alt" content="LYN Business — hire the people who move you. Manpower consultancy, Chennai." />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content="LYN Business — hire the people who move you. Manpower consultancy, Chennai." />
+
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        root.classList.remove('no-js');
+        root.classList.add('js');
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          root.classList.add('reduced');
+        }
+        window.setTimeout(() => {
+          if (!root.classList.contains('is-booted')) root.classList.add('reveal-all');
+        }, 3000);
+      })();
+    </script>
+
+    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+    {extraSchema.map((node) => (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify({ '@context': 'https://schema.org', ...node })}
+      />
+    ))}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Navbar />
+    <main id="main" data-home={isHome ? '' : undefined}>
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      import { init } from '../scripts/motion';
+      init().then(() => document.documentElement.classList.add('is-booted'));
+    </script>
+  </body>
+</html>

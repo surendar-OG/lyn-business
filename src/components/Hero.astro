@@ -1,0 +1,76 @@
+---
+import { hero } from '../content/site';
+import './hero-v3.css';
+---
+
+<section class="hv-root" aria-labelledby="hero-title" data-home-section data-hero-v3>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="hv-rough">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" />
+    </filter>
+  </svg>
+
+  <div class="hv-cur" data-hv-cur aria-hidden="true"></div>
+  <div class="hv-fx" data-hv-fx aria-hidden="true"></div>
+
+  <div class="hv-hero" data-hv-hero>
+    <canvas class="hv-dots" data-hv-dots aria-hidden="true"></canvas>
+    <div class="hv-big" aria-hidden="true">11</div>
+
+    <div class="hv-grid">
+      <div class="hv-left">
+        <p class="hv-meta hv-rv" style="--d:.9s"><i></i>{hero.badge}</p>
+
+        <h1 id="hero-title" aria-label="Hire the people who move you.">
+          <span class="hv-ln"><span><span class="hv-rw" data-hv-rotator aria-hidden="true"><span class="hv-w hv-on">Hire the</span><span class="hv-w">Train the</span><span class="hv-w">Place the</span><span class="hv-w">Grow the</span></span></span></span>
+          <span class="hv-ln"><span>people who</span></span>
+          <span class="hv-ln"><span><em>move<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12C40 4 80 16 120 8S180 6 197 11" /></svg></em> you.</span></span>
+        </h1>
+
+        <p class="hv-lead hv-rv" style="--d:1.5s">{hero.sub}</p>
+
+        <div class="hv-cta hv-rv" style="--d:1.65s">
+          <a class="hv-hb" data-hv-burst data-hv-magnet href={hero.primary.href}>
+            <span class="hv-hav" aria-hidden="true"><i style="--c:#c9744f"></i><i style="--c:#2f5b46"></i><i style="--c:#e3a233"></i></span>
+            <span class="hv-bt"><span>{hero.primary.label}</span><span>{hero.primary.label}</span></span>
+            <i class="hv-ar" aria-hidden="true">→</i>
+          </a>
+
+          <a class="hv-fb" data-hv-magnet href={hero.secondary.href}>
+            <svg class="hv-mg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6" /><path d="M15 15l6 6" /></svg>
+            <span>{hero.secondary.label}</span>
+            <span class="hv-slot" aria-hidden="true"><span class="hv-st"><b>Sales Lead</b><b>HR Executive</b><b>Accounts Officer</b><b>Operations Manager</b><b>Sales Lead</b></span></span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hv-right" data-hv-right>
+        <div class="hv-view"><i></i>Now viewing <b data-hv-view>Operations Manager</b></div>
+        <div class="hv-deck" data-hv-deck>
+          <div class="hv-stk" data-hv-stk aria-hidden="true"><span>Now<br />hiring</span></div>
+        </div>
+        <div class="hv-act">
+          <button class="hv-ab hv-n" data-hv-no type="button" aria-label="Pass on this candidate">✕</button>
+          <span class="hv-hint" data-hv-hint>Drag a card</span>
+          <button class="hv-ab hv-y" data-hv-yes type="button" aria-label="Shortlist this candidate">✓</button>
+        </div>
+        <div class="hv-note" aria-hidden="true">
+          <span>a shortlist,<br />not a pile.</span>
+          <svg viewBox="0 0 60 44"><path d="M2 40C14 38 26 28 30 14M30 14l-9 5M30 14l7 8" /></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hv-ribs" aria-hidden="true">
+    <div class="hv-rib hv-rib-b"><div class="hv-rt" data-hv-dir="1"></div></div>
+    <div class="hv-rib hv-rib-a"><div class="hv-rt" data-hv-dir="-1"></div></div>
+  </div>
+</section>
+
+<script>
+  import { initHeroV3 } from '../scripts/hero-v3';
+
+  initHeroV3();
+</script>

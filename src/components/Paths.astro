@@ -1,0 +1,23 @@
+---
+import TwoSidesSplit from './TwoSidesSplit.tsx';
+import { paths } from '../content/site';
+
+const [employers, candidates] = paths;
+
+const side = (p: (typeof paths)[number]) => ({
+  eyebrow: p.kicker,
+  lines: p.lines,
+  body: p.body,
+  primary: p.cta,
+  secondary: p.secondary,
+});
+---
+
+<section class="paths on-lilac" id="paths" aria-labelledby="paths-title">
+  <h2 id="paths-title" class="sr-only">Two ways to work with LYN Business — hire talent or find a role</h2>
+  <TwoSidesSplit
+    client:visible
+    employer={side(employers)}
+    jobSeeker={side(candidates)}
+  />
+</section>

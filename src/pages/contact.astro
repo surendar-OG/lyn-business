@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Enquiry from '../components/Enquiry.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../content/site';
+---
+
+<Base
+  title="Contact LYN Business | Manpower Consultancy, Ramapuram"
+  description="Contact LYN Business in Ramapuram, Chennai. Call +91 98848 25191 or +91 90926 28262, email hr@lynbusiness.com, or send a hiring brief through the enquiry form."
+  pageType="ContactPage"
+>
+  <PageHeader
+    eyebrow="Contact"
+    title="One conversation is enough to start."
+    intro="Call +91 98848 25191 or +91 90926 28262, email hr@lynbusiness.com, or send the form below. The office is at No. 2/13, First Floor, Mount Poonamalee Road, Moonlight, Ramapuram, Chennai 600089, open Monday to Friday, 9:00 am to 6:00 pm."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]}
+  />
+
+  <Enquiry whatsapp />
+
+  <section class="section section--tight" aria-labelledby="visit-title">
+    <div class="wrap contact-grid">
+      <div>
+        <h2 class="eyebrow" id="visit-title" style="margin:0 0 1rem">Visit</h2>
+        <p class="h2" style="margin:0 0 1.25rem">Ramapuram, Chennai.</p>
+        <address style="font-style:normal;font-size:1.05rem;line-height:1.75">
+          No. 2/13, First Floor,<br />
+          Mount Poonamalee Road, Moonlight,<br />
+          Ramapuram, Chennai 600089<br />
+          Tamil Nadu, India
+        </address>
+        <a class="link link--quiet" style="margin-top:1rem" href={site.address.map} target="_blank" rel="noopener">
+          Open in Google Maps
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </a>
+      </div>
+
+      <div class="grid gap-6">
+        <div class="map-card">
+          <p class="eyebrow" style="color:var(--color-ink);margin:0">Landmark</p>
+          <p style="margin:0;color:var(--color-ink)">{site.address.landmark}</p>
+        </div>
+
+        <div>
+          <h2 class="eyebrow" style="margin:0 0 0.75rem">Direct</h2>
+          <ul class="list-none p-0" style="margin:0;border-top:1px solid var(--color-line)">
+            <li class="flex flex-wrap items-baseline justify-between gap-3 border-b border-[var(--color-line)] py-4">
+              <span class="text-[0.8125rem] text-[var(--color-muted)]">General &amp; candidates</span>
+              <a class="link link--quiet" href={`mailto:${site.emails.general}`}>{site.emails.general}</a>
+            </li>
+            <li class="flex flex-wrap items-baseline justify-between gap-3 border-b border-[var(--color-line)] py-4">
+              <span class="text-[0.8125rem] text-[var(--color-muted)]">Business enquiries</span>
+              <a class="link link--quiet" href={`mailto:${site.emails.business}`}>{site.emails.business}</a>
+            </li>
+            <li class="flex flex-wrap items-baseline justify-between gap-3 border-b border-[var(--color-line)] py-4">
+              <span class="text-[0.8125rem] text-[var(--color-muted)]">Call</span>
+              <span class="flex flex-col items-end gap-1">
+                {site.phones.map((phone) => (
+                  <a class="link link--quiet" href={`tel:${phone.replace(/\s/g, '')}`}>{phone}</a>
+                ))}
+              </span>
+            </li>
+            <li class="flex flex-wrap items-baseline justify-between gap-3 border-b border-[var(--color-line)] py-4">
+              <span class="text-[0.8125rem] text-[var(--color-muted)]">Hours</span>
+              <span style="font-size:0.9375rem">Mon–Fri, 9:00–18:00</span>
+            </li>
+          </ul>
+          <p class="form__note" style="margin-top:1rem">
+            Saturday and Sunday are closed. If you leave a message, we reply on the next working day.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Not sure who to ask for? Start here."
+    body="Tell us the role or the résumé. We will route it to the right consultant."
+    primaryLabel="Send an enquiry"
+  />
+</Base>
